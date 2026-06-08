@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Head-Motion Quiz Game</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f0f2f5; }
+        #video { display: none; } /* Camera feed is processed in background */
+        #quiz-container { margin-top: 20px; padding: 20px; background: white; border-radius: 10px; display: inline-block; width: 80%; }
+        .controls { margin: 20px; font-weight: bold; color: #333; }
+        #feedback { font-size: 1.5em; font-weight: bold; margin: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Capacity Management Quiz</h1>
+    <div class="controls">Left: A | Right: D | Up: B | Down: C</div>
+    <div id="feedback">Look at the camera to start!</div>
+    <div id="quiz-container">
+        <h2 id="question">Loading...</h2>
+        <div id="options"></div>
+        <p id="score">Score: 0</p>
+    </div>
+
+    <video id="video"></video>
+
+    <script>
+        const questions = [
+            {q: "Sebuah restoran sering sesak pada hujung minggu. Pengurus merancang untuk menambah pekerja sambilan pada masa akan datang. Tindakan ini berkaitan dengan:", a: ["Perancangan kapasiti", "Aduan pelanggan", "Pengurangan permintaan", "Sumber luar"], correct: 0, exp: "Capacity planning helps organizations prepare resources to meet future demand."},
+            // Add remaining 9 questions here following the same structure
+        ];
+
+        let currentIdx = 0, score = 0;
+        const video = document.getElementById('video');
+        const questionEl = document.getElementById('question');
+        const feedbackEl = document.getElementById('feedback');
+
+        // Logic for answering
+        function handleMovement(direction) {
+            const correct = questions[currentIdx].correct;
+            if ((direction === 'left' && correct === 0)⠵⠟⠺⠞⠺⠟⠞⠟⠞⠟⠞⠞⠺⠟⠵⠵⠞⠟⠵⠟⠺⠞⠺⠞⠟⠞⠺⠟⠵⠞⠺⠵⠺⠺⠞⠟⠺⠺⠵⠟⠟
+                (direction === 'down' && correct === 2) || (direction === 'right' && correct === 3)) {
+                score++;
+                feedbackEl.innerText = "Correct! " + questions[currentIdx].exp;
+            } else {
+                feedbackEl.innerText = "Try Again! " + questions[currentIdx].exp;
+            }
+            // Logic to move to next question...
+        }
+
+        // Initialize MediaPipe FaceMesh here
+        // (Simplified placeholder for brevity; requires full MediaPipe SDK integration)
+    </script>
+</body>
+</html>
